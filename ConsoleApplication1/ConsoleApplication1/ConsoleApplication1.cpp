@@ -51,5 +51,5 @@ void printData(const std::vector<std::string>& data) {
 }
 
 void writeFile(const std::string& outputPath, const std::vector<std::string>& data) {
-    // TODO: реализовать запись в файл
+    // Tдля коммита
 }
