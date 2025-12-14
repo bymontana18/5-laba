@@ -1,10 +1,26 @@
-﻿#include <iostream>
-#include <fstream>
+﻿#include <fstream>
 #include <vector>
 #include <string>
+#include <iostream>
 
-// Функция №1 — чтение данных из файла
-std::vector<std::string> readFile(const std::string& inputPath);
+std::vector<std::string> readFile(const std::string& inputPath) {
+    std::ifstream in(inputPath);
+    std::vector<std::string> data;
+
+    if (!in.is_open()) {
+        std::cerr << "Ошибка: не удалось открыть файл " << inputPath << std::endl;
+        return data;
+    }
+
+    std::string line;
+    while (std::getline(in, line)) {
+        data.push_back(line);
+    }
+
+    in.close();
+    return data;
+}
+
 
 // Функция №2 — вывод данных на экран
 void printData(const std::vector<std::string>& data);
